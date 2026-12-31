@@ -30,9 +30,10 @@ export function Contact({ notify }: { notify: (message: string, type: ToastType)
 
         <form
           noValidate
+          data-scene-anchor="form"
           onSubmit={form.onSubmit}
           onKeyDown={form.onKeyDown}
-          className="bg-white rounded-3xl p-7 md:p-10 border border-stone-100 shadow-form space-y-5"
+          className="bg-white rounded-3xl p-7 md:p-10 border border-stone-100 shadow-form space-y-5 relative"
         >
           <Field {...field('name')} label="Your Name" placeholder="Enter your full name" autoComplete="name" />
           <Field

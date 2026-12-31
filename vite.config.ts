@@ -15,7 +15,8 @@ const siteHeaders = vercel.headers.find(({ source }) => source === '/(.*)')?.hea
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   // The CSP does not allow data: fonts, so never inline assets.
-  build: { assetsInlineLimit: 0 },
+  // Three.js is one large chunk by nature; it loads lazily after the page is usable.
+  build: { assetsInlineLimit: 0, chunkSizeWarningLimit: 1000 },
   preview: { headers: Object.fromEntries(siteHeaders.map(({ key, value }) => [key, value])) },
   test: { include: ['{src,server,shared}/**/*.test.ts'] },
 })

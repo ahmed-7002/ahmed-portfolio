@@ -8,7 +8,10 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, number }: ProjectCardProps) {
   return (
-    <article className="group bg-white rounded-2xl p-7 border border-stone-100 shadow-card hover:shadow-card-hover hover:-translate-y-2 transition-[translate,box-shadow] duration-400">
+    <article
+      data-scene-anchor="project"
+      className="group bg-white rounded-2xl p-7 border border-stone-100 shadow-card hover:shadow-card-hover hover:-translate-y-2 transition-[translate,box-shadow] duration-400"
+    >
       <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-5 bg-stone-800 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-sm">
         <Code className="w-5 h-5 text-white" aria-hidden />
       </div>

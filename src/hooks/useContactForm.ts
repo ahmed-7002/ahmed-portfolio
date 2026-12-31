@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent, type SyntheticEvent } from 'react'
 import { contactSchema, firstError, type ContactField, type ContactInput } from '../../shared/contactSchema'
 import { ContactError, sendContactMessage } from '../lib/contactClient'
+import { emitMessageSent } from '../lib/sceneSignals'
 import type { ToastType } from './useToast'
 
 const EMPTY: ContactInput = { name: '', email: '', message: '' }
@@ -31,6 +32,7 @@ export function useContactForm(notify: (message: string, type: ToastType) => voi
         elapsedMs: performance.now() - openedAt.current,
       })
       setValues(EMPTY)
+      emitMessageSent()
       notify("Message sent successfully! I'll get back to you soon.", 'success')
     } catch (error) {
       notify(

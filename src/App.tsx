@@ -2,6 +2,7 @@ import { BackToTop } from './components/layout/BackToTop'
 import { Navbar } from './components/layout/Navbar'
 import { Toast } from './components/ui/Toast'
 import { useToast } from './hooks/useToast'
+import { SceneRoot } from './scene3d/SceneRoot'
 import { About } from './sections/About'
 import { Contact } from './sections/Contact'
 import { Footer } from './sections/Footer'
@@ -13,6 +14,7 @@ export default function App() {
 
   return (
     <>
+      <SceneRoot />
       <Navbar />
       <main>
         <Hero />

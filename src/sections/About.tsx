@@ -14,7 +14,10 @@ export function About() {
       <Reveal className="max-w-5xl mx-auto relative z-10">
         <SectionHeader eyebrow="Who I Am" title="About Me" />
 
-        <div className="mb-14 rounded-3xl p-8 md:p-12 border border-stone-100 bg-page shadow-panel">
+        <div
+          data-scene-anchor="bio"
+          className="mb-14 rounded-3xl p-8 md:p-12 border border-stone-100 bg-page shadow-panel"
+        >
           <p className="text-lg md:text-xl text-stone-600 leading-relaxed max-w-3xl mx-auto text-center">
             {profile.bio}
           </p>
