@@ -36,6 +36,7 @@ hardware WebGL. They see a CSS version of the hero artwork instead.
 1. Run the SQL in `supabase/migrations/` on your Supabase project.
 2. Copy the variables from `.env.example` into Vercel, with separate Supabase and hash values
    for Production and Preview.
-3. In EmailJS, allow API requests from non-browser applications and require the private key.
+3. For email, turn on 2-Step Verification for the Gmail account and create an
+   [app password](https://myaccount.google.com/apppasswords) for `GMAIL_APP_PASSWORD`.
 
-The form works with only Supabase or only EmailJS configured. With neither, it shows an error.
+The form works with only Supabase or only Gmail configured. With neither, it shows an error.

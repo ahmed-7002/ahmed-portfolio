@@ -9,10 +9,10 @@ const supabaseSchema = z.object({
 })
 
 const emailSchema = z.object({
-  EMAILJS_SERVICE_ID: required,
-  EMAILJS_TEMPLATE_ID: required,
-  EMAILJS_PUBLIC_KEY: required,
-  EMAILJS_PRIVATE_KEY: required,
+  GMAIL_USER: z.email(),
+  GMAIL_APP_PASSWORD: required,
+  /** Where messages are delivered. Defaults to GMAIL_USER. */
+  CONTACT_TO_EMAIL: z.optional(z.email()),
 })
 
 export type SupabaseEnv = z.infer<typeof supabaseSchema>
@@ -20,8 +20,10 @@ export type EmailEnv = z.infer<typeof emailSchema>
 
 /** Each group is null when incomplete, so one service can run without the other. */
 export function readEnv(source: NodeJS.ProcessEnv): { supabase: SupabaseEnv | null; email: EmailEnv | null } {
+  // A variable left blank in Vercel or .env arrives as an empty string.
+  const values = Object.fromEntries(Object.entries(source).filter(([, value]) => value))
   return {
-    supabase: supabaseSchema.safeParse(source).data ?? null,
-    email: emailSchema.safeParse(source).data ?? null,
+    supabase: supabaseSchema.safeParse(values).data ?? null,
+    email: emailSchema.safeParse(values).data ?? null,
   }
 }

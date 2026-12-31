@@ -1,34 +1,40 @@
+import { createTransport, type Transporter } from 'nodemailer'
 import type { ContactInput } from '../shared/contactSchema.js'
 import type { EmailEnv } from './env.js'
 
-const ENDPOINT = 'https://api.emailjs.com/api/v1.0/email/send'
 const TIMEOUT_MS = 8000
 
 export type SendEmail = (input: ContactInput) => Promise<void>
 
-export function createMailer(env: EmailEnv): SendEmail {
+export function createGmailTransport(env: EmailEnv): Transporter {
+  return createTransport({
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
+    // Google displays app passwords in groups of four; the spaces are not part of them.
+    auth: { user: env.GMAIL_USER, pass: env.GMAIL_APP_PASSWORD.replace(/\s/g, '') },
+    connectionTimeout: TIMEOUT_MS,
+    greetingTimeout: TIMEOUT_MS,
+    socketTimeout: TIMEOUT_MS,
+  })
+}
+
+export function createMailer(env: EmailEnv, transport: Transporter = createGmailTransport(env)): SendEmail {
   return async ({ name, email, message }) => {
-    const response = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-      body: JSON.stringify({
-        service_id: env.EMAILJS_SERVICE_ID,
-        template_id: env.EMAILJS_TEMPLATE_ID,
-        user_id: env.EMAILJS_PUBLIC_KEY,
-        accessToken: env.EMAILJS_PRIVATE_KEY,
-        template_params: {
-          from_name: name,
-          from_email: email,
-          message,
-          to_name: 'Ahmed Hassan',
-          reply_to: email,
-          'reply-to': email,
-          timestamp: new Date().toUTCString(),
-          subject: `New Portfolio Message from ${name}`,
-        },
-      }),
-    })
-    if (!response.ok) throw new Error(`EmailJS responded ${response.status}`)
+    try {
+      await transport.sendMail({
+        // Gmail only sends as the signed-in account, so the visitor goes in Reply-To.
+        from: { name: 'Portfolio contact form', address: env.GMAIL_USER },
+        to: env.CONTACT_TO_EMAIL ?? env.GMAIL_USER,
+        replyTo: { name, address: email },
+        subject: `New Portfolio Message from ${name}`,
+        // Plain text only, so nothing a visitor types can be rendered as HTML.
+        text: `Name: ${name}\nEmail: ${email}\n\n${message}\n`,
+      })
+    } catch (error) {
+      // SMTP errors can quote addresses. Pass on the code alone, to keep visitor data out of logs.
+      const code = (error as { code?: unknown }).code
+      throw new Error(`Gmail SMTP failed (${typeof code === 'string' ? code : 'unknown'})`)
+    }
   }
 }

@@ -61,7 +61,7 @@ export async function handleContact(request: Request, deps: ContactDeps): Promis
   if (elapsedMs < MIN_FILL_MS) return reply(400, 'That was quick! Please wait a moment and try again.')
 
   if (!repository && !sendEmail) {
-    logError('Contact form is not configured: set the Supabase or EmailJS variables.')
+    logError('Contact form is not configured: set the Supabase or Gmail variables.')
     return reply(503, 'The contact form is unavailable right now. Please try again later.')
   }
 
