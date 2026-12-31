@@ -4,7 +4,7 @@ import type { Mesh } from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { onMessageSent } from '../lib/sceneSignals'
 import { measureAnchors, type Anchors } from './anchors'
-import { SLAB_COUNT, slabColors } from './palette'
+import { SLAB_COUNT, slabs } from './palette'
 import { mixPose, poses } from './poses'
 import { buildTimeline, progressAt, staggered, type Hold } from './timeline'
 
@@ -109,9 +109,9 @@ export function ProjectSlabs({ detailed, onFirstFrame }: ProjectSlabsProps) {
     if (m.progress !== target || m.sealed !== m.sealTarget || (detailed && heroVisible)) invalidate()
   })
 
-  return slabColors.map((color, i) => (
+  return slabs.map(({ id, color }, i) => (
     <mesh
-      key={color}
+      key={id}
       ref={(mesh) => {
         meshes.current[i] = mesh
       }}

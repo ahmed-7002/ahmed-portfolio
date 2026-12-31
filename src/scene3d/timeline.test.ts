@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Anchors } from './anchors'
-import { SLAB_COUNT } from './palette'
+import { SLAB_COUNT, slabs } from './palette'
 import { poses } from './poses'
 import { buildTimeline, progressAt, staggered } from './timeline'
 
@@ -8,7 +8,7 @@ const box = (x: number, y: number, w: number, h: number) => ({ x, y, w, h })
 
 const desktop: Anchors = {
   portrait: box(632, 200, 176, 176),
-  cards: [0, 1, 2, 3, 4].map((i) => box(80 + (i % 3) * 436, 1167 + Math.floor(i / 3) * 350, 408, 322)),
+  cards: slabs.map((_, i) => box(80 + (i % 3) * 436, 1167 + Math.floor(i / 3) * 350, 408, 322)),
   bio: box(208, 2205, 1024, 227),
   form: box(432, 3045, 576, 545),
   viewport: { w: 1440, h: 900 },
@@ -17,11 +17,11 @@ const desktop: Anchors = {
 const tall: Anchors = { ...desktop, viewport: { w: 1440, h: 3000 }, maxScroll: 770 }
 const phone: Anchors = {
   portrait: box(123, 200, 144, 144),
-  cards: [0, 1, 2, 3, 4].map((i) => box(16, 1100 + i * 340, 358, 320)),
-  bio: box(16, 3115, 358, 360),
-  form: box(16, 4160, 358, 520),
+  cards: slabs.map((_, i) => box(16, 1100 + i * 340, 358, 320)),
+  bio: box(16, 4135, 358, 360),
+  form: box(16, 5180, 358, 520),
   viewport: { w: 390, h: 844 },
-  maxScroll: 4019,
+  maxScroll: 5039,
 }
 
 describe.each([['desktop', desktop], ['tall', tall], ['phone', phone]])('%s timeline', (_name, anchors) => {

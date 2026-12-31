@@ -21,7 +21,7 @@ export function Hero() {
       <div className="text-center animate-fade-in relative z-10 max-w-3xl mx-auto px-4 w-full">
         <Portrait alt={profile.name} />
 
-        <div className="inline-flex items-center gap-2 bg-white border border-stone-200 rounded-full px-4 py-1 mb-4 shadow-sm">
+        <div className="relative inline-flex items-center gap-2 bg-white border border-stone-200 rounded-full px-4 py-1 mb-4 shadow-sm">
           <span className="text-stone-500 text-caption font-semibold tracking-widest uppercase">{profile.role}</span>
         </div>
 

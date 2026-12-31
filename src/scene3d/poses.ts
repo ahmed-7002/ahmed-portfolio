@@ -1,4 +1,5 @@
 import type { Anchors } from './anchors'
+import { PETAL_WIDTH, SLAB_COUNT } from './palette'
 
 /** Position (centre, document pixels, z towards the viewer), rotation and size of one slab. */
 export interface Pose {
@@ -26,7 +27,7 @@ type PoseFn = (index: number, input: PoseInput) => Pose
 /** Hero: petals around the portrait, sized to stay clear of the text below. */
 const rosette: PoseFn = (i, { anchors: { portrait }, spin }) => {
   const radius = portrait.w / 2
-  const angle = (i / 5) * Math.PI * 2 + spin
+  const angle = (i / SLAB_COUNT) * Math.PI * 2 + spin
   const distance = radius * 1.02
   return {
     x: portrait.x + radius + Math.sin(angle) * distance,
@@ -35,7 +36,7 @@ const rosette: PoseFn = (i, { anchors: { portrait }, spin }) => {
     rx: 0.35,
     ry: 0.35,
     rz: -angle + 0.3,
-    w: radius * 0.9,
+    w: radius * PETAL_WIDTH,
     h: radius * 1.05,
     d: 14,
   }
@@ -61,26 +62,31 @@ const dockedCards: PoseFn = (i, { anchors: { cards } }) => {
 /** About: a fanned stack tucked behind the top right corner of the bio. */
 const stack: PoseFn = (i, { anchors: { bio, viewport } }) => {
   const size = viewport.w < 768 ? 72 : 128
+  // Spread any number of slabs over the same fan.
+  const step = (i * 4) / Math.max(1, SLAB_COUNT - 1)
   return {
-    x: bio.x + bio.w - size * 0.45 + i * size * 0.09,
-    y: bio.y + size * 0.12 + i * size * 0.05,
-    z: -30 - i * 18,
+    x: bio.x + bio.w - size * 0.45 + step * size * 0.09,
+    y: bio.y + size * 0.12 + step * size * 0.05,
+    z: -30 - step * 18,
     rx: 0.15,
     ry: -0.35,
-    rz: 0.25 - i * 0.16,
+    rz: 0.25 - step * 0.16,
     w: size,
     h: size * 1.3,
     d: 12,
   }
 }
 
-/** Contact: back, letter, pocket, flap and seal make an envelope that closes on send. */
+/**
+ * Contact: the first five slabs make an envelope (back, seal, pocket, letter, flap) that
+ * closes on send. Any others hide behind its back.
+ */
 const envelope: PoseFn = (i, { anchors: { form, viewport }, sealed }) => {
   const margin = viewport.w - (form.x + form.w)
   const beside = margin > 280
   const size = beside ? Math.min(240, margin * 0.55) : 84
   const cx = beside ? form.x + form.w + margin / 2 : form.x + form.w - size * 0.7
-  const cy = beside ? form.y + size * 0.8 : form.y + 10
+  const cy = beside ? form.y + size * 0.8 : form.y + 24
   const height = size * 0.66
   const top = height / 2
   const flapHeight = size * 0.34
@@ -95,7 +101,7 @@ const envelope: PoseFn = (i, { anchors: { form, viewport }, sealed }) => {
     [0, size * 0.2 * (1 - sealed), -4, size * 0.86, height * 0.86],
     [0, top + (fold * flapHeight) / 2, -10 + sealed * 28, size * 0.96, flapHeight * Math.max(0.08, Math.abs(fold))],
   ]
-  const [px, py, pz, w, h] = parts[i]!
+  const [px, py, pz, w, h] = parts[i] ?? [0, 0, -24, size * 0.9, height * 0.85]
 
   // Tilt as one object: rotate each offset by the same angles as the slab itself.
   const rz = -0.12
