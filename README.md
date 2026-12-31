@@ -16,7 +16,7 @@ React 19, TypeScript, Vite, Tailwind CSS 4, React Three Fiber, Supabase, Vercel.
 ## Editing content
 
 All copy lives in `src/data/`. A `null` LinkedIn URL or resume hides its button. To add the
-resume, put `resume.pdf` in `public/` and set `resume` in `src/data/profile.ts`.
+resume, put `Ahmed_Hassan_Resume.pdf` in `public/` and set `resume` in `src/data/profile.ts`.
 
 ## Structure
 

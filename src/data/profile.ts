@@ -8,5 +8,5 @@ export const profile: Profile = {
   bio: "I'm Ahmed Hassan, a passionate full stack developer focused on building responsive and elegant web apps. With a strong interest in design systems and UI/UX, I enjoy solving real-world problems through clean, maintainable code. I am always excited to learn new technologies and continuously improve as a developer.",
   githubUrl: 'https://github.com/ahmed-7002',
   linkedinUrl: 'https://www.linkedin.com/in/ahmed-hassan-a30953456/',
-  resume: { href: '/resume.pdf', fileName: 'Ahmed_Hassan_Resume.pdf' },
+  resume: { href: '/Ahmed_Hassan_Resume.pdf', fileName: 'Ahmed_Hassan_Resume.pdf' },
 }
