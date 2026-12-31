@@ -9,19 +9,21 @@ const box = (x: number, y: number, w: number, h: number) => ({ x, y, w, h })
 const desktop: Anchors = {
   portrait: box(632, 200, 176, 176),
   cards: slabs.map((_, i) => box(80 + (i % 3) * 436, 1167 + Math.floor(i / 3) * 350, 408, 322)),
-  bio: box(208, 2205, 1024, 227),
-  form: box(432, 3045, 576, 545),
+  experience: box(272, 2450, 896, 260),
+  bio: box(208, 3105, 1024, 227),
+  form: box(432, 3945, 576, 545),
   viewport: { w: 1440, h: 900 },
-  maxScroll: 2870,
+  maxScroll: 3770,
 }
-const tall: Anchors = { ...desktop, viewport: { w: 1440, h: 3000 }, maxScroll: 770 }
+const tall: Anchors = { ...desktop, viewport: { w: 1440, h: 3000 }, maxScroll: 1670 }
 const phone: Anchors = {
   portrait: box(123, 200, 144, 144),
   cards: slabs.map((_, i) => box(16, 1100 + i * 340, 358, 320)),
-  bio: box(16, 4135, 358, 360),
-  form: box(16, 5180, 358, 520),
+  experience: box(16, 4350, 358, 420),
+  bio: box(16, 5235, 358, 360),
+  form: box(16, 6280, 358, 520),
   viewport: { w: 390, h: 844 },
-  maxScroll: 5039,
+  maxScroll: 6139,
 }
 
 describe.each([['desktop', desktop], ['tall', tall], ['phone', phone]])('%s timeline', (_name, anchors) => {
@@ -54,7 +56,7 @@ describe.each([['desktop', desktop], ['tall', tall], ['phone', phone]])('%s time
 
 describe('progressAt', () => {
   it.each([['desktop', desktop], ['phone', phone]])('reaches the contact pose on %s', (_name, anchors) => {
-    expect(progressAt(anchors.maxScroll, buildTimeline(anchors))).toBe(3)
+    expect(progressAt(anchors.maxScroll, buildTimeline(anchors))).toBe(poses.length - 1)
   })
 })
 

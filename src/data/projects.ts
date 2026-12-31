@@ -65,4 +65,12 @@ export const projects: readonly Project[] = [
     link: 'https://dukaanos-f.vercel.app/',
     linkText: 'View Project',
   },
+  {
+    id: 'mindful-check-in',
+    title: '🧠 Mindful Check-In',
+    description:
+      'My final year project: a calm, private space to check in on your well-being. It pairs the DASS-21 questionnaire with optional facial expression analysis and shows both on one results dashboard.',
+    link: 'https://fyp-frontend-steel-chi.vercel.app/',
+    linkText: 'View Project',
+  },
 ]

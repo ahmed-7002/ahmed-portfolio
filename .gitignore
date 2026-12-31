@@ -30,3 +30,6 @@ dist-ssr
 .vercel
 coverage
 *.tsbuildinfo
+
+# Resume source: only the exported PDF in public/ is published
+*.docx

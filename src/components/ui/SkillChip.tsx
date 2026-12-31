@@ -1,4 +1,16 @@
-import { Code, Database, Globe, Palette, type LucideIcon } from 'lucide-react'
+import {
+  Code,
+  Database,
+  Gamepad2,
+  GitBranch,
+  Globe,
+  Layers,
+  Palette,
+  Server,
+  Terminal,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react'
 import type { Skill, SkillIcon } from '../../data/types'
 
 const icons: Record<SkillIcon, LucideIcon> = {
@@ -6,6 +18,12 @@ const icons: Record<SkillIcon, LucideIcon> = {
   globe: Globe,
   palette: Palette,
   database: Database,
+  layers: Layers,
+  server: Server,
+  terminal: Terminal,
+  zap: Zap,
+  git: GitBranch,
+  gamepad: Gamepad2,
 }
 
 export function SkillChip({ skill }: { skill: Skill }) {

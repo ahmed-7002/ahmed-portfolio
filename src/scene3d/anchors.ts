@@ -9,6 +9,7 @@ export interface Box {
 export interface Anchors {
   portrait: Box
   cards: Box[]
+  experience: Box
   bio: Box
   form: Box
   viewport: { w: number; h: number }
@@ -35,13 +36,15 @@ function find(name: string): HTMLElement[] {
 /** Returns null while any anchor is missing, in which case nothing is drawn. */
 export function measureAnchors(viewport: { w: number; h: number }): Anchors | null {
   const [portrait] = find('portrait')
+  const [experience] = find('experience')
   const [bio] = find('bio')
   const [form] = find('form')
   const cards = find('project')
-  if (!portrait || !bio || !form || cards.length === 0) return null
+  if (!portrait || !experience || !bio || !form || cards.length === 0) return null
   return {
     portrait: measure(portrait),
     cards: cards.map(measure),
+    experience: measure(experience),
     bio: measure(bio),
     form: measure(form),
     viewport,

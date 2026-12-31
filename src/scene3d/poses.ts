@@ -59,6 +59,26 @@ const dockedCards: PoseFn = (i, { anchors: { cards } }) => {
   }
 }
 
+/** Experience: index tabs along the right edge of the current job's card. */
+const tabs: PoseFn = (i, { anchors: { experience: card, viewport } }) => {
+  const peek = viewport.w < 768 ? 9 : 24
+  const inset = 24
+  const pitch = (card.h - inset * 2) / SLAB_COUNT
+  const width = 96
+  return {
+    // Alternate how far tabs reach, like a well-used notebook.
+    x: card.x + card.w - width / 2 + peek * (i % 2 === 0 ? 1 : 0.7),
+    y: card.y + inset + pitch * (i + 0.5),
+    z: -16,
+    rx: 0,
+    ry: 0,
+    rz: 0,
+    w: width,
+    h: pitch * 0.8,
+    d: 8,
+  }
+}
+
 /** About: a fanned stack tucked behind the top right corner of the bio. */
 const stack: PoseFn = (i, { anchors: { bio, viewport } }) => {
   const size = viewport.w < 768 ? 72 : 128
@@ -121,8 +141,8 @@ const envelope: PoseFn = (i, { anchors: { form, viewport }, sealed }) => {
   }
 }
 
-/** In page order: home, projects, about, contact. */
-export const poses: readonly PoseFn[] = [rosette, dockedCards, stack, envelope]
+/** In page order: home, projects, experience, about, contact. */
+export const poses: readonly PoseFn[] = [rosette, dockedCards, tabs, stack, envelope]
 
 export function mixPose(a: Pose, b: Pose, t: number): Pose {
   const mix = (from: number, to: number) => from + (to - from) * t

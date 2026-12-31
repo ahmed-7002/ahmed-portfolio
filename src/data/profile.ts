@@ -7,9 +7,6 @@ export const profile: Profile = {
     'A full stack developer building complete web apps, from modern UI/UX to the backend and admin panels behind them.',
   bio: "I'm Ahmed Hassan, a passionate full stack developer focused on building responsive and elegant web apps. With a strong interest in design systems and UI/UX, I enjoy solving real-world problems through clean, maintainable code. I am always excited to learn new technologies and continuously improve as a developer.",
   githubUrl: 'https://github.com/ahmed-7002',
-  // TODO(owner): add the LinkedIn profile URL.
-  linkedinUrl: null,
-  // TODO(owner): add public/resume.pdf, then set
-  // { href: '/resume.pdf', fileName: 'Ahmed_Hassan_Resume.pdf' }
-  resume: null,
+  linkedinUrl: 'https://www.linkedin.com/in/ahmed-hassan-a30953456/',
+  resume: { href: '/resume.pdf', fileName: 'Ahmed_Hassan_Resume.pdf' },
 }

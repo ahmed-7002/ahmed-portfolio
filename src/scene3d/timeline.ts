@@ -8,13 +8,14 @@ export interface Hold {
 
 const MIN_TRANSITION = 120
 
-export function buildTimeline({ cards, bio, form, viewport, maxScroll }: Anchors): Hold[] {
+export function buildTimeline({ cards, experience, bio, form, viewport, maxScroll }: Anchors): Hold[] {
   const { h } = viewport
   const gridTop = Math.min(...cards.map((card) => card.y))
   const gridBottom = Math.max(...cards.map((card) => card.y + card.h))
   const ranges: Hold[] = [
     { start: 0, end: h * 0.12 },
     { start: gridTop - h * 0.7, end: gridBottom - h * 0.6 },
+    { start: experience.y - h * 0.7, end: experience.y + experience.h - h * 0.25 },
     { start: bio.y - h * 0.7, end: bio.y + bio.h - h * 0.25 },
     // On tall screens the page can end early; the last pose must still be reachable.
     { start: Math.min(form.y - h * 0.7, maxScroll), end: Infinity },
