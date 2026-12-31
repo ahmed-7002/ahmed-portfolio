@@ -1,5 +1,6 @@
 import { createTransport, type Transporter } from 'nodemailer'
 import type { ContactInput } from '../shared/contactSchema.js'
+import { renderContactEmail } from './emailTemplate.js'
 import type { EmailEnv } from './env.js'
 
 const TIMEOUT_MS = 8000
@@ -20,16 +21,14 @@ export function createGmailTransport(env: EmailEnv): Transporter {
 }
 
 export function createMailer(env: EmailEnv, transport: Transporter = createGmailTransport(env)): SendEmail {
-  return async ({ name, email, message }) => {
+  return async (input) => {
     try {
       await transport.sendMail({
         // Gmail only sends as the signed-in account, so the visitor goes in Reply-To.
         from: { name: 'Portfolio contact form', address: env.GMAIL_USER },
         to: env.CONTACT_TO_EMAIL ?? env.GMAIL_USER,
-        replyTo: { name, address: email },
-        subject: `New Portfolio Message from ${name}`,
-        // Plain text only, so nothing a visitor types can be rendered as HTML.
-        text: `Name: ${name}\nEmail: ${email}\n\n${message}\n`,
+        replyTo: { name: input.name, address: input.email },
+        ...renderContactEmail(input),
       })
     } catch (error) {
       // SMTP errors can quote addresses. Pass on the code alone, to keep visitor data out of logs.

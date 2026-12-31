@@ -24,14 +24,14 @@ async function sentWith(mailEnv: Parameters<typeof createMailer>[0]): Promise<Se
 }
 
 describe('createMailer', () => {
-  it('sends plain text from the owner with the visitor as Reply-To', async () => {
+  it('sends HTML and plain text from the owner with the visitor as Reply-To', async () => {
     const mail = await sentWith(env)
     expect(mail.from.address).toBe(env.GMAIL_USER)
     expect(mail.to[0]?.address).toBe(env.GMAIL_USER)
     expect(mail.replyTo[0]).toEqual({ address: input.email, name: input.name })
     expect(mail.subject).toBe(`New Portfolio Message from ${input.name}`)
     expect(mail.text).toContain(input.message)
-    expect(mail.html).toBeUndefined()
+    expect(mail.html).toContain('&lt;b&gt;Hello&lt;/b&gt;')
   })
 
   it('delivers to CONTACT_TO_EMAIL when set', async () => {
