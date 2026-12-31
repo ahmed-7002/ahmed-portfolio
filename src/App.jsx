@@ -131,8 +131,6 @@ const Portfolio = () => {
         'reply-to': email.trim()
       };
 
-      console.log('Sending email with params:', templateParams);
-
       // Send email using EmailJS
       const result = await emailjs.send(
         EMAILJS_SERVICE_ID,
@@ -140,8 +138,6 @@ const Portfolio = () => {
         templateParams,
         EMAILJS_PUBLIC_KEY
       );
-
-      console.log('EmailJS result:', result);
 
       if (result.status === 200) {
         showNotification("Message sent successfully! I'll get back to you soon.", 'success');
