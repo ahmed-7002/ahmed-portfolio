@@ -15,7 +15,7 @@ export function StaticFallback() {
     <div aria-hidden className="absolute inset-0 transition-opacity duration-500 in-data-scene-live:opacity-0">
       {petals.map((petal) => (
         <div key={petal} className={`absolute inset-0 ${petal}`}>
-          <div className="absolute left-[27.5%] -top-[27%] w-[45%] h-[52%] rotate-17 rounded-lg shadow-md" />
+          <div className="absolute left-[27.5%] -top-[27%] w-[45%] h-[52%] -rotate-17 rounded-lg shadow-md" />
         </div>
       ))}
     </div>
