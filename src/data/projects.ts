@@ -2,6 +2,30 @@ import type { Project } from './types'
 
 export const projects: readonly Project[] = [
   {
+    id: 'new-khan',
+    title: '🚌 New Khan',
+    description:
+      'Complete ticket booking software for an intercity bus service running since 1956. Customers can search buses, book seats and send parcels in English or Urdu, while staff run everything from a full admin panel. Launching soon.',
+    link: 'https://www.newkhan.pk/en',
+    linkText: 'View Project',
+  },
+  {
+    id: 'spices-cafe',
+    title: '🌶️ Spices Cafe',
+    description:
+      'An online menu for a cafe in Rehman Garh, with timed deals, a cart and easy WhatsApp ordering. A backend admin panel lets the team manage the menu, deals and all site content.',
+    link: 'https://www.spices.cafe/',
+    linkText: 'View Project',
+  },
+  {
+    id: 'dukaan-os',
+    title: '🏪 DukaanOS',
+    description:
+      'A mobile-first app for local shops, with fast counter billing, digital khata, stock tracking and a 60-second day close. Available in English, Roman Urdu and Urdu, and currently in development.',
+    link: 'https://dukaanos-f.vercel.app/',
+    linkText: 'View Project',
+  },
+  {
     id: 'weather-app',
     title: '🌤️ Weather App',
     description:
@@ -39,30 +63,6 @@ export const projects: readonly Project[] = [
     description:
       'A beautiful, respectful digital companion for reading and exploring the Holy Quran. Experience the sacred text with multiple translations, and an interface designed for contemplation and study.',
     link: 'https://recite-web.vercel.app',
-    linkText: 'View Project',
-  },
-  {
-    id: 'new-khan',
-    title: '🚌 New Khan',
-    description:
-      'Complete ticket booking software for an intercity bus service running since 1956. Customers can search buses, book seats and send parcels in English or Urdu, while staff run everything from a full admin panel. Launching soon.',
-    link: 'https://www.newkhan.pk/en',
-    linkText: 'View Project',
-  },
-  {
-    id: 'spices-cafe',
-    title: '🌶️ Spices Cafe',
-    description:
-      'An online menu for a cafe in Rehman Garh, with timed deals, a cart and easy WhatsApp ordering. A backend admin panel lets the team manage the menu, deals and all site content.',
-    link: 'https://www.spices.cafe/',
-    linkText: 'View Project',
-  },
-  {
-    id: 'dukaan-os',
-    title: '🏪 DukaanOS',
-    description:
-      'A mobile-first app for local shops, with fast counter billing, digital khata, stock tracking and a 60-second day close. Available in English, Roman Urdu and Urdu, and currently in development.',
-    link: 'https://dukaanos-f.vercel.app/',
     linkText: 'View Project',
   },
   {
