@@ -1,31 +1,18 @@
-import emailjs from '@emailjs/browser'
-import type { ContactInput } from '../../shared/contactSchema'
-
-const SERVICE_ID = 'service_roj5d4k'
-const TEMPLATE_ID = 'template_5puj027'
-const PUBLIC_KEY = '-czBpf2z7mlwhzq6U'
+import type { ContactRequest } from '../../shared/contactSchema'
 
 /** An error whose message is safe to show to the visitor. */
 export class ContactError extends Error {}
 
-export async function sendContactMessage({ name, email, message }: ContactInput): Promise<void> {
-  try {
-    await emailjs.send(
-      SERVICE_ID,
-      TEMPLATE_ID,
-      {
-        from_name: name,
-        from_email: email,
-        message,
-        to_name: 'Ahmed Hassan',
-        reply_to: email,
-        timestamp: new Date().toLocaleString(),
-        subject: `New Portfolio Message from ${name}`,
-        'reply-to': email,
-      },
-      PUBLIC_KEY,
-    )
-  } catch {
-    throw new ContactError('Failed to send message. Please try again in a moment.')
-  }
+export async function sendContactMessage(input: ContactRequest): Promise<void> {
+  const response = await fetch('/api/contact', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  })
+  if (response.ok) return
+
+  const body = (await response.json().catch(() => null)) as { error?: unknown } | null
+  throw new ContactError(
+    typeof body?.error === 'string' ? body.error : 'Failed to send message. Please try again in a moment.',
+  )
 }

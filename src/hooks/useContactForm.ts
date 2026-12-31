@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type KeyboardEvent, type SyntheticEvent } from 'react'
+import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent, type SyntheticEvent } from 'react'
 import { contactSchema, firstError, type ContactField, type ContactInput } from '../../shared/contactSchema'
 import { ContactError, sendContactMessage } from '../lib/contactClient'
 import type { ToastType } from './useToast'
@@ -8,6 +8,12 @@ const EMPTY: ContactInput = { name: '', email: '', message: '' }
 export function useContactForm(notify: (message: string, type: ToastType) => void) {
   const [values, setValues] = useState(EMPTY)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [website, setWebsite] = useState('')
+  const openedAt = useRef(0)
+
+  useEffect(() => {
+    openedAt.current = performance.now()
+  }, [])
 
   const submit = async () => {
     if (isSubmitting) return
@@ -19,7 +25,11 @@ export function useContactForm(notify: (message: string, type: ToastType) => voi
 
     setIsSubmitting(true)
     try {
-      await sendContactMessage(parsed.data)
+      await sendContactMessage({
+        ...parsed.data,
+        website,
+        elapsedMs: performance.now() - openedAt.current,
+      })
       setValues(EMPTY)
       notify("Message sent successfully! I'll get back to you soon.", 'success')
     } catch (error) {
@@ -37,6 +47,7 @@ export function useContactForm(notify: (message: string, type: ToastType) => voi
   return {
     values,
     isSubmitting,
+    honeypot: { value: website, onChange: (event: ChangeEvent<HTMLInputElement>) => setWebsite(event.target.value) },
     /** Inline errors appear only once a field has content, as on the original form. */
     errorFor: (field: ContactField) => (values[field] ? firstError(field, values[field]) : null),
     onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {

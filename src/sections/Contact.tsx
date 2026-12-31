@@ -48,6 +48,13 @@ export function Contact({ notify }: { notify: (message: string, type: ToastType)
             label="Message"
             placeholder="Tell me about your project or just say hello..."
           />
+          {/* Honeypot: people never see this field, so only bots fill it. */}
+          <div aria-hidden className="absolute -left-[9999px]">
+            <label>
+              Website
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" {...form.honeypot} />
+            </label>
+          </div>
           <button
             type="submit"
             disabled={form.isSubmitting}

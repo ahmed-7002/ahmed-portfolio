@@ -24,7 +24,14 @@ export const contactSchema = z.object({
   ),
 })
 
+/** What the browser posts: the form plus two spam signals. */
+export const contactRequestSchema = z.extend(contactSchema, {
+  website: z.string(),
+  elapsedMs: z.number().check(z.nonnegative()),
+})
+
 export type ContactInput = z.infer<typeof contactSchema>
+export type ContactRequest = z.infer<typeof contactRequestSchema>
 export type ContactField = keyof ContactInput
 
 export function firstError(field: ContactField, value: string): string | null {
