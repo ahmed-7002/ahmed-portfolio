@@ -7,14 +7,14 @@ interface SectionHeaderProps {
   children?: ReactNode
 }
 
-export function SectionHeader({ eyebrow, title, className = 'mb-14', children }: SectionHeaderProps) {
+export function SectionHeader({ eyebrow, title, className = 'mb-16', children }: SectionHeaderProps) {
   return (
     <div className={`text-center ${className}`}>
-      <span className="inline-block text-amber-700/70 text-xs font-bold tracking-widest uppercase mb-3">
+      <span className="block text-amber-800 text-caption font-semibold tracking-widest uppercase mb-2">
         {eyebrow}
       </span>
-      <h2 className="font-display text-4xl md:text-5xl font-bold text-stone-800 leading-tight">{title}</h2>
-      <div className="mt-5 mx-auto w-14 h-0.5 rounded-full bg-rule" />
+      <h2 className="font-display text-heading font-bold text-stone-800">{title}</h2>
+      <div className="mt-4 mx-auto w-16 h-0.5 rounded-full bg-rule" />
       {children}
     </div>
   )

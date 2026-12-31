@@ -2,6 +2,7 @@
 @import '@fontsource-variable/dm-sans/opsz.css';
 @import '@fontsource-variable/playfair-display/wght.css';
 @import './styles/theme.css';
+@import './styles/motion.css';
 
 @layer base {
   html {

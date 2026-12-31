@@ -16,7 +16,7 @@ interface FieldProps {
 }
 
 const base =
-  'w-full px-5 py-3.5 border rounded-xl text-stone-800 placeholder-stone-400 text-base transition-all duration-300 outline-none disabled:opacity-50 disabled:cursor-not-allowed focus:ring-2'
+  'w-full px-4 py-3 border rounded-xl text-stone-800 placeholder-stone-500 text-body transition-[border-color,background-color,box-shadow] duration-200 outline-none disabled:opacity-50 disabled:cursor-not-allowed focus:ring-2'
 const valid =
   'border-stone-200 bg-stone-50 hover:border-stone-300 focus:ring-amber-200 focus:border-amber-400 focus:bg-white'
 const invalid = 'border-red-300 bg-red-50/40 focus:ring-red-200 focus:border-red-400'
@@ -34,7 +34,7 @@ export function Field({ label, error, type = 'text', rows, ...control }: FieldPr
 
   return (
     <div>
-      <label htmlFor={control.name} className="block text-sm font-semibold text-stone-700 mb-2 tracking-wide">
+      <label htmlFor={control.name} className="block text-caption font-semibold text-stone-700 mb-2">
         {label} *
       </label>
       {rows ? (
@@ -43,7 +43,7 @@ export function Field({ label, error, type = 'text', rows, ...control }: FieldPr
         <input {...shared} type={type} />
       )}
       {error && (
-        <p id={errorId} className="text-red-600 text-xs mt-1.5 ml-1 font-medium">
+        <p id={errorId} className="text-red-700 text-caption mt-2 font-medium">
           {error}
         </p>
       )}

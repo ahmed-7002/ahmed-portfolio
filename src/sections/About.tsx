@@ -1,4 +1,5 @@
 import { Download } from 'lucide-react'
+import { MagneticLink } from '../components/ui/MagneticLink'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionHeader } from '../components/ui/SectionHeader'
 import { SkillChip } from '../components/ui/SkillChip'
@@ -16,14 +17,14 @@ export function About() {
 
         <div
           data-scene-anchor="bio"
-          className="mb-14 rounded-3xl p-8 md:p-12 border border-stone-100 bg-page shadow-panel"
+          className="mb-16 rounded-3xl p-6 md:p-12 border border-stone-100 bg-page shadow-panel"
         >
-          <p className="text-lg md:text-xl text-stone-600 leading-relaxed max-w-3xl mx-auto text-center">
+          <p className="text-body text-stone-600 max-w-2xl mx-auto text-center">
             {profile.bio}
           </p>
         </div>
 
-        <h3 className="font-display text-2xl font-bold text-center mb-10 text-stone-800">Technical Skills</h3>
+        <h3 className="font-display text-body font-bold text-center mb-6 text-stone-800">Technical Skills</h3>
         <ul className="flex flex-wrap justify-center gap-4">
           {skills.map((skill) => (
             <SkillChip key={skill.name} skill={skill} />
@@ -31,15 +32,11 @@ export function About() {
         </ul>
 
         {profile.resume && (
-          <div className="mt-14 text-center">
-            <a
-              href={profile.resume.href}
-              download={profile.resume.fileName}
-              className="group inline-flex items-center bg-stone-800 text-white px-8 py-4 rounded-2xl hover:bg-stone-700 hover:-translate-y-1 transition-all duration-300 shadow-md hover:shadow-lg text-base font-semibold"
-            >
-              <Download className="w-5 h-5 mr-3 group-hover:animate-bounce" aria-hidden />
+          <div className="mt-16 text-center">
+            <MagneticLink href={profile.resume.href} download={profile.resume.fileName}>
+              <Download className="size-4" aria-hidden />
               Download Resume
-            </a>
+            </MagneticLink>
           </div>
         )}
       </Reveal>
