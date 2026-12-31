@@ -1,12 +1,41 @@
-# React + Vite
+# Ahmed Hassan: portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page portfolio with a scroll-driven 3D scene.
 
-Currently, two official plugins are available:
+React 19, TypeScript, Vite, Tailwind CSS 4, React Three Fiber, Supabase, Vercel.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Commands
 
-## Expanding the ESLint configuration
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Dev server (the contact endpoint is not available) |
+| `npx vercel dev` | Dev server including `/api/contact` |
+| `npm run typecheck`, `npm run lint`, `npm test` | Checks, also run in CI |
+| `npm run build`, `npm run preview` | Production build, served with the production security headers |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Editing content
+
+All copy lives in `src/data/`. A `null` LinkedIn URL or resume hides its button. To add the
+resume, put `resume.pdf` in `public/` and set `resume` in `src/data/profile.ts`.
+
+## Structure
+
+- `src/sections/`, `src/components/`, `src/hooks/`: the page
+- `src/scene3d/`: the 3D scene. `anchors` measures the page, `timeline` maps scroll to progress,
+  `poses` places the slabs, and `SceneRoot` decides whether 3D runs at all
+- `src/styles/theme.css`: colour, font, shadow and animation tokens
+- `shared/`: validation used by both the form and the server
+- `api/`, `server/`: the contact endpoint
+- `supabase/migrations/`: database schema
+
+The 3D scene does not load for visitors who prefer reduced motion, use data saver, or lack
+hardware WebGL. They see a CSS version of the hero artwork instead.
+
+## Contact form setup
+
+1. Run the SQL in `supabase/migrations/` on your Supabase project.
+2. Copy the variables from `.env.example` into Vercel, with separate Supabase and hash values
+   for Production and Preview.
+3. In EmailJS, allow API requests from non-browser applications and require the private key.
+
+The form works with only Supabase or only EmailJS configured. With neither, it shows an error.
