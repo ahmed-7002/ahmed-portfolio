@@ -9,7 +9,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center px-4 pt-24 pb-16 overflow-hidden bg-page"
+      className="relative min-h-screen flex flex-col items-center px-4 pt-32 pb-16 sm:pb-8 overflow-hidden bg-page"
     >
       <AmbientGlow tone="amber" className="top-1/8 left-0 size-[40rem] animate-blob-drift-a" />
       <AmbientGlow tone="orange" className="bottom-0 right-0 size-[40rem] animate-blob-drift-b" />
@@ -18,7 +18,7 @@ export function Hero() {
       <div className="absolute bottom-32 left-16 size-12 border border-amber-200/50 rotate-45 animate-float-gentle hidden lg:block" />
       <div className="absolute top-40 left-24 w-6 h-6 rounded-full bg-amber-200/40 animate-pulse hidden lg:block" />
 
-      <div className="text-center animate-fade-in relative z-10 max-w-3xl mx-auto px-4 w-full">
+      <div className="text-center animate-fade-in relative z-10 max-w-3xl my-auto px-4 w-full">
         <Portrait alt={profile.name} />
 
         <div className="relative inline-flex items-center gap-2 bg-white border border-stone-200 rounded-full px-4 py-1 mb-4 shadow-sm">
@@ -44,9 +44,10 @@ export function Hero() {
         </div>
       </div>
 
+      {/* In the page flow, so it can never sit behind the buttons on short windows. */}
       <div
         aria-hidden
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-1 animate-bounce-subtle hidden sm:flex"
+        className="relative mt-8 flex-col items-center gap-1 animate-bounce-subtle hidden sm:flex"
       >
         <span className="text-stone-600 text-caption tracking-widest uppercase font-medium">Scroll</span>
         <div className="w-px h-8 bg-gradient-to-b from-stone-300 to-transparent" />
