@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useEffect, type ChangeEvent, type KeyboardEvent, type SyntheticEvent } from 'react';
 import { Menu, X, Github, Linkedin, Mail, ExternalLink, Download, ChevronUp, Code, Palette, Globe, Database } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 
@@ -8,7 +8,6 @@ const Portfolio = () => {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [notification, setNotification] = useState({ show: false, message: '', type: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const formRef = useRef();
 
   // EmailJS Configuration - Replace with your actual values
   const EMAILJS_SERVICE_ID = 'service_roj5d4k';
@@ -44,7 +43,7 @@ const Portfolio = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToSection = (sectionId) => {
+  const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -62,17 +61,17 @@ const Portfolio = () => {
     message: ''
   });
 
-  const validateEmail = (email) => {
+  const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
   };
 
-  const validateName = (name) => {
+  const validateName = (name: string) => {
     const nameRegex = /^[a-zA-Z\s]+$/;
     return nameRegex.test(name.trim()) && name.trim().length > 0;
   };
 
-  const handleInputChange = (e) => {
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
@@ -80,12 +79,12 @@ const Portfolio = () => {
     }));
   };
 
-  const showNotification = (message, type = 'error') => {
+  const showNotification = (message: string, type = 'error') => {
     setNotification({ show: true, message, type });
     setTimeout(() => setNotification({ show: false, message: '', type: '' }), 5000);
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e?: SyntheticEvent) => {
     e?.preventDefault?.();
 
     const { name, email, message } = formData;
@@ -146,7 +145,8 @@ const Portfolio = () => {
       } else {
         throw new Error(`EmailJS returned status: ${result.status}`);
       }
-    } catch (error) {
+    } catch (caught) {
+      const error = caught as { text?: string; status?: number };
       console.error('EmailJS Error:', error);
 
       if (error.text) {
@@ -162,9 +162,9 @@ const Portfolio = () => {
   };
 
   // Handle form submission via Enter key
-  const handleKeyPress = (e) => {
+  const handleKeyPress = (e: KeyboardEvent) => {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-      handleSubmit(e);
+      void handleSubmit(e);
     }
   };
 
@@ -585,7 +585,6 @@ const Portfolio = () => {
 
           {/* Form card */}
           <div
-            ref={formRef}
             className="bg-white rounded-3xl p-7 md:p-10 border border-stone-100"
             style={{ boxShadow: '0 4px 40px rgba(0,0,0,0.07)' }}
           >
@@ -647,7 +646,7 @@ const Portfolio = () => {
                 <textarea
                   id="message"
                   name="message"
-                  rows="5"
+                  rows={5}
                   value={formData.message}
                   onChange={handleInputChange}
                   disabled={isSubmitting}
@@ -663,7 +662,7 @@ const Portfolio = () => {
               {/* Submit */}
               <button
                 type="button"
-                onClick={handleSubmit}
+                onClick={(e) => void handleSubmit(e)}
                 disabled={isSubmitting}
                 className="group w-full bg-stone-800 text-white py-4 px-8 rounded-xl font-semibold text-base hover:bg-stone-700 hover:-translate-y-0.5 transition-all duration-300 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-md"
               >
