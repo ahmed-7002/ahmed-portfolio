@@ -1,0 +1,60 @@
+/*
+ * The site's original palette. Tailwind's stone and amber scales supply the rest.
+ * UI and 3D materials must use only these colours.
+ */
+@theme {
+  --color-page: #fafaf7;
+  --color-sand: #f4ede0;
+  --color-butter: #fef3c7;
+  --color-rule: #d4a96a;
+  --color-dot: #b8a99a;
+
+  --font-sans: 'DM Sans Variable', sans-serif;
+  --font-display: 'Playfair Display Variable', serif;
+
+  --shadow-chip: 0 1px 6px rgb(0 0 0 / 0.05);
+  --shadow-panel: 0 2px 20px rgb(0 0 0 / 0.04);
+  --shadow-card: 0 2px 16px rgb(0 0 0 / 0.055);
+  --shadow-card-hover: 0 16px 48px rgb(0 0 0 / 0.11);
+  --shadow-form: 0 4px 40px rgb(0 0 0 / 0.07);
+  --shadow-portrait: 0 8px 48px rgb(0 0 0 / 0.1);
+
+  --animate-fade-in: fade-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-blob-drift-a: blob-drift-a 14s ease-in-out infinite;
+  --animate-blob-drift-b: blob-drift-b 17s ease-in-out infinite;
+  --animate-blob-drift-c: blob-drift-c 11s ease-in-out infinite;
+  --animate-spin-glacial: spin 28s linear infinite;
+  --animate-float-gentle: float-gentle 7s ease-in-out infinite;
+  --animate-bounce-subtle: bounce-subtle 2.4s ease-in-out infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(22px); }
+  }
+  @keyframes blob-drift-a {
+    33% { transform: translate(28px, -18px) scale(1.04); }
+    66% { transform: translate(-16px, 14px) scale(0.97); }
+  }
+  @keyframes blob-drift-b {
+    33% { transform: translate(-22px, 18px) scale(1.03); }
+    66% { transform: translate(18px, -14px) scale(0.98); }
+  }
+  @keyframes blob-drift-c {
+    50% { transform: scale(1.07); }
+  }
+  /* Tailwind positions with the separate `translate` and `rotate` properties,
+     so these keyframes must animate only the extra movement. */
+  @keyframes float-gentle {
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes bounce-subtle {
+    50% { transform: translateY(5px); }
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+}
+
+@utility bg-dot-grid {
+  background-image: radial-gradient(circle, var(--color-dot) 1px, transparent 1px);
+  background-size: 28px 28px;
+}

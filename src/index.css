@@ -1,1 +1,36 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import '@fontsource-variable/dm-sans/opsz.css';
+@import '@fontsource-variable/playfair-display/wght.css';
+@import './styles/theme.css';
+
+@layer base {
+  html {
+    background-color: var(--color-page);
+  }
+
+  body {
+    color: var(--color-stone-800);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber-700);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
