@@ -45,7 +45,7 @@ export const projects: readonly Project[] = [
     id: 'new-khan',
     title: '🚌 New Khan',
     description:
-      'Complete ticket booking software for an intercity bus service running since 1956. Customers can search buses, book seats and send parcels in English or Urdu, while staff run everything from a full admin panel.',
+      'Complete ticket booking software for an intercity bus service running since 1956. Customers can search buses, book seats and send parcels in English or Urdu, while staff run everything from a full admin panel. Launching soon.',
     link: 'https://www.newkhan.pk/en',
     linkText: 'View Project',
   },
